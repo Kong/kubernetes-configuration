@@ -15,6 +15,11 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       latest: ${{ steps.version.outputs.latest == 'latest' }}
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
       - id: version
         run: |
